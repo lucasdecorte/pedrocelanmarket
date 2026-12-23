@@ -9,17 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --primary-light: #dbeafe;
-      --secondary: #0ea5e9;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
       --accent: #25d366;
       --accent-dark: #1da851;
       --ig: #e1306c;
-      --bg: #f1f5f9;
+      --bg: #f8fafc;
       --surface: #ffffff;
       --text: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --border: #e2e8f0;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
       --radius: 16px;
@@ -41,14 +40,14 @@
 
     /* Top Bar */
     .topbar {
-      background: #0f172a;
+      background: var(--text);
       color: #fff;
       font-size: 0.8rem;
       padding: 8px 16px;
       text-align: center;
       font-weight: 500;
     }
-    .topbar a { color: #7dd3fc; font-weight: 600; margin: 0 6px; }
+    .topbar a { color: #5eead4; font-weight: 600; margin: 0 6px; }
     .topbar a:hover { text-decoration: underline; }
 
     /* Header & Mega Menu */
@@ -77,20 +76,19 @@
       gap: 12px;
       font-weight: 800;
       font-size: 1.2rem;
-      color: var(--primary-dark);
+      color: var(--primary);
       letter-spacing: -0.02em;
     }
-    /* Espacio para tu logo */
     .brand-logo-wrap {
       width: 44px;
       height: 44px;
       border-radius: 12px;
       overflow: hidden;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      border: 1px solid rgba(29, 78, 216, 0.15);
+      border: 1px solid rgba(15, 118, 110, 0.15);
     }
     .brand-logo-wrap img {
       width: 100%;
@@ -168,7 +166,7 @@
       transform: translateX(4px);
     }
     .mega-promo {
-      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+      background: linear-gradient(135deg, #0f766e, #0d9488);
       color: #fff;
       border-radius: 12px;
       padding: 20px;
@@ -250,12 +248,12 @@
       padding: 0 20px;
     }
     .hero-card {
-      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      background: linear-gradient(120deg, #0f172a 0%, #0f766e 65%, #14b8a6 100%);
       color: #fff;
       border-radius: 24px;
       padding: 44px 36px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 32px;
       align-items: center;
       overflow: hidden;
@@ -271,7 +269,7 @@
       margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
       line-height: 1.15;
       margin-bottom: 14px;
       letter-spacing: -0.02em;
@@ -320,20 +318,40 @@
       gap: 8px;
     }
     .btn-ig:hover { background: rgba(255,255,255,0.24); }
+
+    /* Los 4 cuadraditos del inicio (estilo de tu imagen) */
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
     .stat-box {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
       padding: 18px;
       backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .stat-box strong { display: block; font-size: 1.35rem; margin-bottom: 2px; }
-    .stat-box span { font-size: 0.82rem; opacity: 0.9; }
+    .stat-box svg {
+      width: 26px;
+      height: 26px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .stat-box span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.35;
+    }
 
     /* Filters */
     .catalog-section {
@@ -381,23 +399,22 @@
       gap: 24px;
     }
     .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--card-bg, #ffffff);
+      border: 1px solid var(--card-border, #e2e8f0);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.25s, border-color 0.25s;
     }
     .product-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow);
-      border-color: #93c5fd;
     }
     .product-image-wrap {
       position: relative;
       aspect-ratio: 4 / 3;
-      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      background: rgba(255,255,255,0.45);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -416,7 +433,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       gap: 6px;
-      border-bottom: 1px dashed #93c5fd;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.15);
     }
     .image-placeholder svg {
       width: 34px;
@@ -432,7 +449,7 @@
       top: 12px;
       left: 12px;
       z-index: 3;
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.82);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -456,20 +473,20 @@
     }
     .product-desc {
       font-size: 0.87rem;
-      color: var(--text-muted);
+      color: #334155;
       margin-bottom: 14px;
       flex: 1;
     }
     .variant-select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(15, 23, 42, 0.18);
       font-family: inherit;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 14px;
-      background: #f8fafc;
+      background: rgba(255,255,255,0.85);
       color: var(--text);
     }
     .product-footer {
@@ -479,23 +496,23 @@
       gap: 10px;
       margin-top: auto;
       padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
     }
     .price {
       font-size: 1.25rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--card-accent, var(--primary-dark));
     }
     .btn-add {
-      background: var(--primary);
+      background: var(--card-accent, var(--primary));
       color: #fff;
       padding: 10px 14px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.86rem;
-      transition: background 0.15s, transform 0.1s;
+      transition: filter 0.15s, transform 0.1s;
     }
-    .btn-add:hover { background: var(--primary-dark); }
+    .btn-add:hover { filter: brightness(0.9); }
     .btn-add:active { transform: scale(0.96); }
 
     /* Cart Drawer */
@@ -508,7 +525,8 @@
       opacity: 0;
       visibility: hidden;
       transition: all 0.25s ease;
-    }.drawer-overlay.open { opacity: 1; visibility: visible; }
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -640,7 +658,7 @@
     }
     .btn-clear:hover { color: #ef4444; }
 
-    /* Sticky Add to Cart Bar */
+    /* Sticky Bar */
     .sticky-bar {
       position: fixed;
       bottom: 0;
@@ -664,17 +682,10 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .sticky-info {
-      display: flex;
-      flex-direction: column;
-    }
+    .sticky-info { display: flex; flex-direction: column; }
     .sticky-info strong { font-size: 0.95rem; }
     .sticky-info span { font-size: 0.8rem; color: #cbd5e1; }
-    .sticky-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .sticky-actions { display: flex; align-items: center; gap: 10px; }
     .sticky-btn-cart {
       background: #fff;
       color: var(--text);
@@ -731,7 +742,6 @@
       font-weight: 600;
     }
 
-    /* Responsive */
     @media (max-width: 900px) {
       .hero-card { grid-template-columns: 1fr; padding: 32px 24px; }
       .nav-links {
@@ -788,7 +798,6 @@
   <header>
     <div class="nav-container">
       <a href="#inicio" class="brand">
-        <!-- 👇 SUBÍ TU LOGO EN img/logo.png (mientras no exista muestra "PC") -->
         <div class="brand-logo-wrap">
           <img src="img/logo.png" alt="Logo Pedro Clean Market" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
           <span class="brand-fallback" style="display:none;">PC</span>
@@ -806,20 +815,22 @@
           </button>
           <div class="mega-menu">
             <div class="mega-col">
-              <h4>Cocina y Vajilla</h4>
+              <h4>Cocina</h4>
               <a href="#catalogo" onclick="filterProducts('cocina')">Desengrasante 1L</a>
               <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Concentrado 5L</a>
               <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Concentrado 1L</a>
+              <a href="#catalogo" onclick="filterProducts('cocina')">Bolsas de Residuos 80x110 (x10)</a>
             </div>
             <div class="mega-col">
-              <h4>Ropa y Telas</h4>
-              <a href="#catalogo" onclick="filterProducts('ropa')">Jabón Líquido con Blanqueador 5L</a>
+              <h4>Ropa</h4>
+              <a href="#catalogo" onclick="filterProducts('ropa')">Jabón Líquido para Ropa 5L</a>
               <a href="#catalogo" onclick="filterProducts('ropa')">Suavizante para Ropa 5L</a>
             </div>
             <div class="mega-col">
-              <h4>Pisos y Hogar</h4>
-              <a href="#catalogo" onclick="filterProducts('pisos')">Desodorante Bactericida 5L</a>
-              <a href="#catalogo" onclick="filterProducts('bolsas')">Bolsas de Residuos 80x110 (x10)</a>
+              <h4>Pisos</h4>
+              <a href="#catalogo" onclick="filterProducts('pisos')">Desodorante Bactericida Lavanda 5L</a>
+              <a href="#catalogo" onclick="filterProducts('pisos')">Desodorante Bactericida Cítrico 5L</a>
+              <a href="#catalogo" onclick="filterProducts('pisos')">Desodorante Bactericida Floral 5L</a>
             </div>
             <div class="mega-promo">
               <div>
@@ -880,22 +891,39 @@
           </a>
         </div>
       </div>
+
+      <!-- Los 4 cuadraditos exactos de tu imagen -->
       <div class="hero-stats">
         <div class="stat-box">
-          <strong>5 Litros</strong>
-          <span>Presentaciones económicas</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c-2.5 3.2-5 6.3-5 9.2a5 5 0 1010 0c0-2.9-2.5-6-5-9.2z"/>
+          </svg>
+          <strong>Limpieza que se nota</strong>
+          <span>Todo para dejar tus espacios impecables.</span>
         </div>
         <div class="stat-box">
-          <strong>Concentrado</strong>
-          <span>Máximo rendimiento</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.8 1.8 3.5-3.6"/>
+          </svg>
+          <strong>Calidad</strong>
+          <span>Productos seleccionados para vos.</span>
         </div>
         <div class="stat-box">
-          <strong>Directo</strong>
-          <span>Pedido rápido por WhatsApp</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/>
+          </svg>
+          <strong>Gran variedad</strong>
+          <span>Encontrá todo lo que necesitás en un solo lugar.</span>
         </div>
         <div class="stat-box">
-          <strong>Entrega</strong>
-          <span>Rápida y coordinada</span>
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/>
+            <circle cx="7" cy="17" r="2"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+          <strong>Envíos rápidos</strong>
+          <span>Recibí tus productos de forma cómoda y rápida.</span>
         </div>
       </div>
     </div>
@@ -913,7 +941,6 @@
         <button class="filter-btn" data-cat="cocina" onclick="filterProducts('cocina')">Cocina</button>
         <button class="filter-btn" data-cat="ropa" onclick="filterProducts('ropa')">Ropa</button>
         <button class="filter-btn" data-cat="pisos" onclick="filterProducts('pisos')">Pisos</button>
-        <button class="filter-btn" data-cat="bolsas" onclick="filterProducts('bolsas')">Bolsas</button>
       </div>
     </div>
 
@@ -953,7 +980,7 @@
     </div>
   </aside>
 
-  <!-- Sticky Add to Cart / Carrito Bar -->
+  <!-- Sticky Bar -->
   <div class="sticky-bar" id="stickyBar">
     <div class="sticky-inner">
       <div class="sticky-info">
@@ -977,7 +1004,7 @@
   <script>
     const WHATSAPP_NUMBER = "5491127608780";
 
-    // 👇 EDITÁ LAS RUTAS DE "image" CON EL NOMBRE DE TUS FOTOS EN GITHUB (ej: img/desengrasante.jpg)
+    // 👇 Cada producto tiene su color de tarjeta que combina con la foto real
     const products = [
       {
         id: "desengrasante-1l",
@@ -986,6 +1013,9 @@
         categoryLabel: "Cocina",
         price: 2500,
         image: "img/desengrasante-1l.jpg",
+        bg: "#dbeafe",
+        border: "#93c5fd",
+        accent: "#1d4ed8",
         description: "Fórmula potente diseñada para remover grasa difícil y suciedad pegada en cocinas, hornallas, hornos, campanas y mesadas sin esfuerzo."
       },
       {
@@ -995,6 +1025,9 @@
         categoryLabel: "Cocina",
         price: 10000,
         image: "img/detergente-5l.jpg",
+        bg: "#fef9c3",
+        border: "#fde047",
+        accent: "#a16207",
         description: "Alto poder desengrasante y buena espuma en formato económico de 5 litros. Rinde mucho más y cuida tus manos en cada lavado."
       },
       {
@@ -1004,7 +1037,22 @@
         categoryLabel: "Cocina",
         price: 2500,
         image: "img/detergente-1l.jpg",
+        bg: "#fef3c7",
+        border: "#fcd34d",
+        accent: "#b45309",
         description: "Limpieza profunda para toda tu vajilla con fórmula concentrada. Corta la grasa rápidamente y deja un aroma fresco y agradable."
+      },
+      {
+        id: "bolsas-80x110",
+        name: "Bolsas de Residuos 80x110 (Pack x10)",
+        category: "cocina",
+        categoryLabel: "Cocina",
+        price: 4000,
+        image: "img/bolsas-80x110.jpg",
+        bg: "#e5e7eb",
+        border: "#9ca3af",
+        accent: "#1f2937",
+        description: "Paquete de 10 bolsas de residuos tamaño grande (80x110 cm), resistentes y reforzadas para el uso diario en el hogar, comercios o consorcios."
       },
       {
         id: "pisos-5l",
@@ -1012,18 +1060,29 @@
         category: "pisos",
         categoryLabel: "Pisos",
         price: 6000,
-        image: "img/pisos-5l.jpg",
-        variants: ["Lavanda", "Cítrico", "Floral"],
+        image: "img/pisos-lavanda-5l.jpg",
+        bg: "#f3e8ff",
+        border: "#d8b4fe",
+        accent: "#6b21a8",
+        // 👇 Las 3 imágenes de Pisos: cambian solas según el aroma elegido
+        variants: [
+          { label: "Lavanda", image: "img/pisos-lavanda-5l.jpg", bg: "#f3e8ff", border: "#d8b4fe", accent: "#6b21a8" },
+          { label: "Cítrico", image: "img/pisos-citrico-5l.jpg", bg: "#fef9c3", border: "#fde047", accent: "#4d7c0f" },
+          { label: "Floral", image: "img/pisos-floral-5l.jpg", bg: "#ffedd5", border: "#fdba74", accent: "#be185d" }
+        ],
         description: "Limpia, desinfecta y perfuma tus pisos dejando una fragancia duradera. Elegí entre Lavanda, Cítrico o Floral."
       },
       {
         id: "jabon-ropa-5l",
-        name: "Jabón Líquido para Ropa con Blanqueador Óptico 5L",
+        name: "Jabón Líquido para Ropa 5 Litros",
         category: "ropa",
         categoryLabel: "Ropa",
         price: 10000,
         image: "img/jabon-ropa-5l.jpg",
-        description: "Remueve manchas rebeldes y realza el brillo de las prendas blancas y de color gracias a su blanqueador óptico. Apto para lavarropas."
+        bg: "#dbeafe",
+        border: "#60a5fa",
+        accent: "#1e40af",
+        description: "Remueve manchas rebeldes y deja tus prendas blancas y de color impecables y frescas. Apto para lavarropas."
       },
       {
         id: "suavizante-5l",
@@ -1032,16 +1091,10 @@
         categoryLabel: "Ropa",
         price: 9000,
         image: "img/suavizante-5l.jpg",
+        bg: "#e0f2fe",
+        border: "#7dd3fc",
+        accent: "#0369a1",
         description: "Deja tu ropa más suave, esponjosa y deliciosamente perfumada por mucho más tiempo, facilitando el planchado de todas tus prendas."
-      },
-      {
-        id: "bolsas-80x110",
-        name: "Bolsas de Residuos 80x110 (Pack x10)",
-        category: "bolsas",
-        categoryLabel: "Bolsas",
-        price: 4000,
-        image: "img/bolsas-80x110.jpg",
-        description: "Paquete de 10 bolsas de residuos tamaño grande (80x110 cm), resistentes y reforzadas para el uso diario en el hogar, comercios o consorcios."
       }
     ];
 
@@ -1058,23 +1111,23 @@
 
       grid.innerHTML = list.map(p => {
         const variantHTML = p.variants
-          ? `<select class="variant-select" id="variant-${p.id}" aria-label="Elegir fragancia">
-              ${p.variants.map(v => `<option value="${v}">Aroma: ${v}</option>`).join("")}
+          ? `<select class="variant-select" id="variant-${p.id}" onchange="changeVariant('${p.id}', this.value)" aria-label="Elegir fragancia">
+              ${p.variants.map(v => `<option value="${v.label}">Aroma: ${v.label}</option>`).join("")}
              </select>`
           : "";
 
         return `
-          <article class="product-card">
+          <article class="product-card" id="card-${p.id}" style="--card-bg:${p.bg}; --card-border:${p.border}; --card-accent:${p.accent};">
             <div class="product-image-wrap">
               <span class="category-badge">${p.categoryLabel}</span>
               <div class="image-placeholder">
                 <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
                 </svg>
-                <span>Espacio para tu imagen</span>
-                <small style="opacity:0.75;">${p.image}</small>
+                <span>Subí esta imagen a GitHub</span>
+                <small id="img-label-${p.id}" style="opacity:0.8;">${p.image}</small>
               </div>
-              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+              <img id="img-${p.id}" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
             </div>
             <div class="product-body">
               <h3 class="product-title">${p.name}</h3>
@@ -1090,6 +1143,29 @@
       }).join("");
     }
 
+    // Cambia la foto y el color de la tarjeta de Pisos según el aroma elegido
+    function changeVariant(productId, selectedLabel) {
+      const product = products.find(p => p.id === productId);
+      if (!product || !product.variants) return;
+      const v = product.variants.find(item => item.label === selectedLabel);
+      if (!v) return;
+
+      const card = document.getElementById(`card-${productId}`);
+      const img = document.getElementById(`img-${productId}`);
+      const label = document.getElementById(`img-label-${productId}`);
+
+      if (card) {
+        card.style.setProperty("--card-bg", v.bg);
+        card.style.setProperty("--card-border", v.border);
+        card.style.setProperty("--card-accent", v.accent);
+      }
+      if (label) label.textContent = v.image;
+      if (img) {
+        img.style.display = "block";
+        img.src = v.image;
+      }
+    }
+
     function filterProducts(cat) {
       currentFilter = cat;
       document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -1099,8 +1175,7 @@
         todos: "Todos los productos",
         cocina: "Cocina",
         ropa: "Ropa",
-        pisos: "Pisos",
-        bolsas: "Bolsas"
+        pisos: "Pisos"
       };
       document.getElementById("breadcrumbCurrent").textContent = labels[cat] || "Todos los productos";
       document.getElementById("navLinks").classList.remove("open");
