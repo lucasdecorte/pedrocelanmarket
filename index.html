@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PedroCleanMarket | Productos de Limpieza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #25d366;
+      --accent-dark: #1da851;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px; /* Espacio para el sticky bar */
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--text);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .topbar a { color: #5eead4; font-weight: 600; margin-left: 6px; }
+
+    /* Header & Mega Menu */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-item { position: static; }
+    .nav-link {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      padding: 24px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--primary); }
+
+    /* Mega Menu Panel */
+    .mega-menu {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 70px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.2fr;
+      gap: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+    }
+    .nav-item:hover .mega-menu,
+    .nav-item:focus-within .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .mega-col h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .mega-col a {
+      display: block;
+      padding: 6px 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.15s, transform 0.15s;
+    }
+    .mega-col a:hover {
+      color: var(--primary);
+      transform: translateX(4px);
+    }
+    .mega-promo {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mega-promo h5 { font-size: 1.05rem; margin-bottom: 6px; }
+    .mega-promo p { font-size: 0.85rem; opacity: 0.9; margin-bottom: 14px; }
+    .mega-promo a {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      width: fit-content;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cart-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .cart-count {
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 6px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--text);
+      padding: 4px 8px;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumbs-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px 0;
+    }
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .breadcrumbs a:hover { color: var(--primary); text-decoration: underline; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 20px auto 32px;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(120deg, #0f172a 0%, #0f766e 65%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--text);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-wa {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-wa:hover { background: var(--accent-dark); }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-box strong { display: block; font-size: 1.35rem; margin-bottom: 2px; }
+    .stat-box span { font-size: 0.82rem; opacity: 0.88; }
+
+    /* Filters */
+    .catalog-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-header h2 { font-size: 1.6rem; letter-spacing: -0.02em; }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Product Grid & Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: #cbd5e1;
+    }
+    .product-image-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #64748b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      gap: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .image-placeholder svg {
+      width: 34px;
+      height: 34px;
+      opacity: 0.6;
+    }
+    .product-image-wrap img {
+      position: relative;
+      z-index: 2;
+    }
+    .category-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .product-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .variant-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-add:hover { background: var(--primary-dark); }
+    .btn-add:active { transform: scale(0.96); }
+
+    /* Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-header h3 { font-size: 1.15rem; font-weight: 800; }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+    .close-btn:hover { background: #f1f5f9; color: var(--text); }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .empty-cart {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 48px 16px;
+    }
+    .empty-cart p { margin-top: 8px; font-size: 0.92rem; }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-item-info h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+    .cart-item-info span { font-size: 0.82rem; color: var(--text-muted); }
+    .cart-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-controls button {
+      width: 28px;
+      height: 28px;
+      font-weight: 700;
+      font-size: 1rem;
+      background: #f8fafc;
+    }
+    .qty-controls button:hover { background: #e2e8f0; }
+    .qty-controls span {
+      padding: 0 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .remove-link {
+      font-size: 0.75rem;
+      color: #ef4444;
+      font-weight: 600;
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+      background: #f8fafc;
+    }
+    .drawer-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .btn-checkout {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-checkout:hover { background: var(--accent-dark); }
+    .btn-checkout:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+    .btn-clear {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .btn-clear:hover { color: #ef4444; }
+
+    /* Sticky Add to Cart Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 20px;
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+    .sticky-bar.visible { transform: translateY(0); }
+    .sticky-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sticky-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .sticky-info strong { font-size: 0.95rem; }
+    .sticky-info span { font-size: 0.8rem; color: #cbd5e1; }
+    .sticky-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sticky-btn-cart {
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .sticky-btn-wa {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;font-size: 0.86rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 86px;
+      right: 20px;
+      z-index: 120;
+      background: var(--text);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    footer strong { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; padding: 32px 24px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        gap: 12px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { padding: 6px 0; }
+      .mega-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        grid-template-columns: 1fr;
+        padding: 12px 0 4px 12px;
+        border: none;
+        display: none;
+      }
+      .nav-item.mobile-open .mega-menu { display: grid; }
+      .mobile-menu-btn { display: block; }
+    }
+    @media (max-width: 560px) {
+      .sticky-info span { display: none; }
+      .sticky-btn-cart { padding: 9px 10px; font-size: 0.8rem; }
+      .sticky-btn-wa { padding: 9px 12px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    Pedidos directos por WhatsApp · Atención rápida en 
+    <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
+      +54 9 11 2760-8780
+    </a>
+  </div>
+
+  <!-- Header + Mega Menú -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <div class="brand-icon">PC</div>
+        <span>PedroCleanMarket</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-item">
+          <a href="#inicio" class="nav-link">Inicio</a>
+        </li>
+        <li class="nav-item" id="megaTrigger">
+          <button type="button" class="nav-link" onclick="toggleMobileMega()">
+            Productos ▾
+          </button>
+          <div class="mega-menu">
+            <div class="mega-col">
+              <h4>Cocina y Vajilla</h4>
+              <a href="#catalogo" onclick="filterProducts('cocina')">Desengrasante 1L</a>
+              <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Super Concentrado 5L</a>
+              <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Super Concentrado 1L</a>
+            </div>
+            <div class="mega-col">
+              <h4>Ropa y Telas</h4>
+              <a href="#catalogo" onclick="filterProducts('ropa')">Jabón Líquido con Blanqueador 5L</a>
+              <a href="#catalogo" onclick="filterProducts('ropa')">Suavizante para Ropa 5L</a>
+            </div>
+            <div class="mega-col">
+              <h4>Pisos y Hogar</h4>
+              <a href="#catalogo" onclick="filterProducts('pisos')">Desodorante Bactericida 5L</a>
+              <a href="#catalogo" onclick="filterProducts('bolsas')">Bolsas de Residuos 80x110 (x10)</a>
+            </div>
+            <div class="mega-promo">
+              <div>
+                <h5>¿Necesitás asesoramiento?</h5>
+                <p>Armá tu carrito y envianos tu pedido directo por WhatsApp para coordinar la entrega.</p>
+              </div>
+              <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!%20Necesito%20asesoramiento%20con%20los%20productos." target="_blank" rel="noopener">
+                Escribir ahora →
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#catalogo" class="nav-link" onclick="filterProducts('todos')">Catálogo</a>
+        </li>
+        <li class="nav-item">
+          <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!" target="_blank" rel="noopener" class="nav-link">WhatsApp</a>
+        </li>
+      </ul>
+
+      <div class="header-actions">
+        <button class="cart-btn" onclick="openCart()" aria-label="Abrir carrito">
+          🛒 Carrito <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs-wrap" id="inicio">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="#inicio">Inicio</a>
+      <span>/</span>
+      <a href="#catalogo" onclick="filterProducts('todos')">Productos de Limpieza</a>
+      <span>/</span>
+      <span class="current" id="breadcrumbCurrent">Todos los productos</span>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-badge">Calidad profesional para tu hogar y negocio</span>
+        <h1>Limpieza rendidora, precios directos en PedroCleanMarket</h1>
+        <p>Elegí tus productos favoritos, agregalos al carrito y finalizá tu pedido en un toque enviándonos el detalle por WhatsApp.</p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn-white">Ver productos</a>
+          <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!%20Quiero%20consultar%20por%20productos." target="_blank" rel="noopener" class="btn-wa">
+            💬 Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>5 Litros</strong>
+          <span>Presentaciones económicas</span>
+        </div>
+        <div class="stat-box">
+          <strong>Super</strong>
+          <span>Fórmulas concentradas</span>
+        </div>
+        <div class="stat-box">
+          <strong>Directo</strong>
+          <span>Pedido rápido por WhatsApp</span>
+        </div>
+        <div class="stat-box">
+          <strong>3 Aromas</strong>
+          <span>Lavanda, cítrico y floral</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <main class="catalog-section" id="catalogo">
+    <div class="section-header">
+      <div>
+        <h2>Nuestros Productos</h2>
+        <p>Sumá al carrito todo lo que necesités y tocá en "Terminé mi carrito, escribirle al vendedor".</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="todos" onclick="filterProducts('todos')">Todos</button>
+        <button class="filter-btn" data-cat="cocina" onclick="filterProducts('cocina')">Cocina</button>
+        <button class="filter-btn" data-cat="ropa" onclick="filterProducts('ropa')">Ropa</button>
+        <button class="filter-btn" data-cat="pisos" onclick="filterProducts('pisos')">Pisos</button>
+        <button class="filter-btn" data-cat="bolsas" onclick="filterProducts('bolsas')">Bolsas</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>PedroCleanMarket</strong> · Productos de limpieza</p>
+    <p style="margin-top:6px;">
+      WhatsApp: <a href="https://wa.me/5491127608780" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">+54 9 11 2760-8780</a>
+    </p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <h3>Tu Carrito</h3>
+      <button class="close-btn" onclick="closeCart()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total">
+        <span>Total estimado</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn" onclick="sendWhatsAppOrder()" disabled>
+        💬 Terminé mi carrito, escribirle al vendedor
+      </button>
+      <button class="btn-clear" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Sticky Add to Cart / Carrito Bar -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong id="stickyTitle">Tu carrito está vacío</strong>
+        <span id="stickySubtitle">Agregá productos para enviar tu pedido por WhatsApp</span>
+      </div>
+      <div class="sticky-actions">
+        <button class="sticky-btn-cart" onclick="openCart()">
+          🛒 Ver carrito (<span id="stickyCount">0</span>)
+        </button>
+        <button class="sticky-btn-wa" onclick="sendWhatsAppOrder()">
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Producto agregado al carrito</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5491127608780";
+
+    // 👇 EDITÁ LAS RUTAS DE "image" CON EL NOMBRE DE TUS FOTOS EN GITHUB (ej: img/desengrasante.jpg)
+    const products = [
+      {
+        id: "desengrasante-1l",
+        name: "Desengrasante para Cocina 1 Litro",
+        category: "cocina",
+        categoryLabel: "Cocina",
+        price: 2500,
+        image: "img/desengrasante-1l.jpg",
+        description: "Fórmula potente diseñada para remover grasa difícil y suciedad pegada en cocinas, hornallas, hornos, campanas y mesadas sin esfuerzo."
+      },
+      {
+        id: "detergente-5l",
+        name: "Detergente Super Concentrado 5 Litros",
+        category: "cocina",
+        categoryLabel: "Cocina",
+        price: 10000,
+        image: "img/detergente-5l.jpg",
+        description: "Alto poder desengrasante y máxima espuma en formato económico de 5 litros. Rinde mucho más y cuida tus manos en cada lavado."
+      },
+      {
+        id: "detergente-1l",
+        name: "Detergente Super Concentrado 1 Litro",
+        category: "cocina",
+        categoryLabel: "Cocina",
+        price: 2500,
+        image: "img/detergente-1l.jpg",
+        description: "Limpieza profunda para toda tu vajilla con fórmula super concentrada. Corta la grasa rápidamente y deja un aroma fresco y agradable."
+      },
+      {
+        id: "pisos-5l",
+        name: "Pisos Desodorante Bactericida 5L",
+        category: "pisos",
+        categoryLabel: "Pisos",
+        price: 6000,
+        image: "img/pisos-5l.jpg",
+        variants: ["Lavanda", "Cítrico", "Floral"],
+        description: "Limpia, desinfecta y perfuma tus pisos dejando una fragancia duradera. Elegí entre Lavanda, Cítrico o Floral."
+      },
+      {
+        id: "jabon-ropa-5l",
+        name: "Jabón Líquido para Ropa con Blanqueador Óptico 5L",
+        category: "ropa",
+        categoryLabel: "Ropa",
+        price: 10000,
+        image: "img/jabon-ropa-5l.jpg",
+        description: "Remueve manchas rebeldes y realza el brillo de las prendas blancas y de color gracias a su blanqueador óptico. Apto para lavarropas."
+      },
+      {
+        id: "suavizante-5l",
+        name: "Suavizante para Ropa 5 Litros",
+        category: "ropa",
+        categoryLabel: "Ropa",
+        price: 9000,
+        image: "img/suavizante-5l.jpg",
+        description: "Deja tu ropa más suave, esponjosa y deliciosamente perfumada por mucho más tiempo, facilitando el planchado de todas tus prendas."
+      },
+      {
+        id: "bolsas-80x110",
+        name: "Bolsas de Residuos 80x110 (Pack x10)",
+        category: "bolsas",
+        categoryLabel: "Bolsas",
+        price: 4000,
+        image: "img/bolsas-80x110.jpg",
+        description: "Paquete de 10 bolsas de residuos tamaño grande (80x110 cm), resistentes y reforzadas para el uso diario en el hogar, comercios o consorcios."
+      }
+    ];
+
+    let currentFilter = "todos";
+    let cart = JSON.parse(localStorage.getItem("pedroclean_cart") || "[]");
+
+    const formatARS = (num) => "$" + num.toLocaleString("es-AR");
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = currentFilter === "todos"
+        ? products
+        : products.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = list.map(p => {
+        const variantHTML = p.variants
+          ? `<select class="variant-select" id="variant-${p.id}" aria-label="Elegir fragancia">
+              ${p.variants.map(v => `<option value="${v}">Aroma: ${v}</option>`).join("")}
+             </select>`
+          : "";
+
+        return `
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="category-badge">${p.categoryLabel}</span>
+              <div class="image-placeholder">
+                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+                </svg>
+                <span>Espacio para tu imagen</span>
+                <small style="opacity:0.75;">${p.image}</small>
+              </div>
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${p.name}</h3>
+              <p class="product-desc">${p.description}</p>
+              ${variantHTML}
+              <div class="product-footer">
+                <span class="price">${formatARS(p.price)}</span>
+                <button class="btn-add" onclick="addToCart('${p.id}')">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterProducts(cat) {
+      currentFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      const labels = {
+        todos: "Todos los productos",
+        cocina: "Cocina",
+        ropa: "Ropa",
+        pisos: "Pisos",
+        bolsas: "Bolsas"
+      };
+      document.getElementById("breadcrumbCurrent").textContent = labels[cat] || "Todos los productos";
+      document.getElementById("navLinks").classList.remove("open");
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      let variant = null;
+      const selectEl = document.getElementById(`variant-${productId}`);
+      if (selectEl) variant = selectEl.value;
+
+      const key = variant ? `${productId}__${variant}` : productId;
+      const existing = cart.find(item => item.key === key);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: product.id,
+          name: product.name,
+          variant,
+          price: product.price,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      renderCart();
+      showToast(`Agregado: ${product.name}${variant ? " (" + variant + ")" : ""}`);
+    }
+
+    function updateQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(key) {
+      cart = cart.filter(i => i.key !== key);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("pedroclean_cart", JSON.stringify(cart));
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      const headerCount = document.getElementById("headerCartCount");
+      const stickyCount = document.getElementById("stickyCount");
+      const stickyTitle = document.getElementById("stickyTitle");
+      const stickySubtitle = document.getElementById("stickySubtitle");
+
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      headerCount.textContent = totalItems;
+      stickyCount.textContent = totalItems;
+      totalEl.textContent = formatARS(totalPrice);
+      checkoutBtn.disabled = totalItems === 0;
+
+      if (totalItems === 0) {
+        stickyTitle.textContent = "Tu carrito está vacío";
+        stickySubtitle.textContent = "Agregá productos para enviar tu pedido por WhatsApp";
+        itemsEl.innerHTML = `
+          <div class="empty-cart">
+            <div style="font-size:2.4rem;">🛒</div>
+            <p>Todavía no agregaste productos a tu carrito.</p>
+          </div>`;
+        return;
+      }
+
+      stickyTitle.textContent = `${totalItems} ${totalItems === 1 ? "producto" : "productos"} · ${formatARS(totalPrice)}`;
+      stickySubtitle.textContent = "Listo para enviar tu pedido por WhatsApp";
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>${item.variant ? "Aroma: " + item.variant + " · " : ""}${formatARS(item.price)} c/u</span>
+          </div>
+          <div class="cart-item-actions">
+            <div class="qty-controls">
+              <button onclick="updateQty('${item.key}', -1)" aria-label="Restar">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty('${item.key}', 1)" aria-label="Sumar">+</button>
+            </div>
+            <button class="remove-link" onclick="removeItem('${item.key}')">Quitar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        openCart();
+        return;
+      }
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      let msg = "Hola *PedroCleanMarket*! 👋 Terminé mi carrito y quiero hacer este pedido:\n\n";
+      cart.forEach(item => {
+        const variantTxt = item.variant ? ` (${item.variant})` : "";
+        msg += `• ${item.qty}x ${item.name}${variantTxt} - ${formatARS(item.price * item.qty)}\n`;
+      });
+      msg += `\n*Total estimado: ${formatARS(totalPrice)}*\n\n¿Cómo coordinamos el pago y la entrega? ¡Gracias!`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function openCart() {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("drawerOverlay").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("drawerOverlay").classList.remove("open");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    function toggleMobileMega() {
+      if (window.innerWidth <= 900) {
+        document.getElementById("megaTrigger").classList.toggle("mobile-open");
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // Mostrar Sticky Bar al hacer scroll o si hay productos en el carrito
+    function handleStickyVisibility() {
+      const bar = document.getElementById("stickyBar");
+      if (window.scrollY > 180 || cart.length > 0) {
+        bar.classList.add("visible");
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+    window.addEventListener("scroll", handleStickyVisibility);
+
+    // Inicializar
+    renderProducts();
+    renderCart();
+    handleStickyVisibility();
+  </script>
+</body>
+</html>
