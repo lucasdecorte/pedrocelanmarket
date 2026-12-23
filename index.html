@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PedroCleanMarket | Productos de Limpieza</title>
+  <title>Pedro Clean Market | Productos de Limpieza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #dbeafe;
+      --secondary: #0ea5e9;
       --accent: #25d366;
       --accent-dark: #1da851;
-      --bg: #f8fafc;
+      --ig: #e1306c;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
       --text-muted: #64748b;
@@ -30,7 +32,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 84px; /* Espacio para el sticky bar */
+      padding-bottom: 84px;
     }
 
     a { text-decoration: none; color: inherit; }
@@ -39,14 +41,15 @@
 
     /* Top Bar */
     .topbar {
-      background: var(--text);
+      background: #0f172a;
       color: #fff;
       font-size: 0.8rem;
       padding: 8px 16px;
       text-align: center;
       font-weight: 500;
     }
-    .topbar a { color: #5eead4; font-weight: 600; margin-left: 6px; }
+    .topbar a { color: #7dd3fc; font-weight: 600; margin: 0 6px; }
+    .topbar a:hover { text-decoration: underline; }
 
     /* Header & Mega Menu */
     header {
@@ -61,7 +64,7 @@
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,21 +74,34 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--primary);
+      font-size: 1.2rem;
+      color: var(--primary-dark);
       letter-spacing: -0.02em;
     }
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #14b8a6);
-      color: #fff;
+    /* Espacio para tu logo */
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(29, 78, 216, 0.15);
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+    }
+    .brand-fallback {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
     }
 
     .nav-links {
@@ -112,7 +128,7 @@
       position: absolute;
       left: 20px;
       right: 20px;
-      top: 70px;
+      top: 74px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 0 0 var(--radius) var(--radius);
@@ -152,7 +168,7 @@
       transform: translateX(4px);
     }
     .mega-promo {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
+      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
       color: #fff;
       border-radius: 12px;
       padding: 20px;
@@ -161,7 +177,7 @@
       justify-content: space-between;
     }
     .mega-promo h5 { font-size: 1.05rem; margin-bottom: 6px; }
-    .mega-promo p { font-size: 0.85rem; opacity: 0.9; margin-bottom: 14px; }
+    .mega-promo p { font-size: 0.85rem; opacity: 0.92; margin-bottom: 14px; }
     .mega-promo a {
       display: inline-block;
       background: #fff;
@@ -234,7 +250,7 @@
       padding: 0 20px;
     }
     .hero-card {
-      background: linear-gradient(120deg, #0f172a 0%, #0f766e 65%, #14b8a6 100%);
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
       color: #fff;
       border-radius: 24px;
       padding: 44px 36px;
@@ -262,7 +278,7 @@
     }
     .hero p {
       font-size: 1rem;
-      color: rgba(255,255,255,0.9);
+      color: rgba(255,255,255,0.92);
       max-width: 520px;
       margin-bottom: 24px;
     }
@@ -291,6 +307,19 @@
       gap: 8px;
     }
     .btn-wa:hover { background: var(--accent-dark); }
+    .btn-ig {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ig:hover { background: rgba(255,255,255,0.24); }
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -304,7 +333,7 @@
       backdrop-filter: blur(6px);
     }
     .stat-box strong { display: block; font-size: 1.35rem; margin-bottom: 2px; }
-    .stat-box span { font-size: 0.82rem; opacity: 0.88; }
+    .stat-box span { font-size: 0.82rem; opacity: 0.9; }
 
     /* Filters */
     .catalog-section {
@@ -328,7 +357,8 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .filter-btn {padding: 8px 16px;
+    .filter-btn {
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -362,12 +392,12 @@
     .product-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow);
-      border-color: #cbd5e1;
+      border-color: #93c5fd;
     }
     .product-image-wrap {
       position: relative;
       aspect-ratio: 4 / 3;
-      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -382,16 +412,16 @@
       justify-content: center;
       text-align: center;
       padding: 16px;
-      color: #64748b;
+      color: #475569;
       font-size: 0.82rem;
       font-weight: 600;
       gap: 6px;
-      border-bottom: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #93c5fd;
     }
     .image-placeholder svg {
       width: 34px;
       height: 34px;
-      opacity: 0.6;
+      opacity: 0.65;
     }
     .product-image-wrap img {
       position: relative;
@@ -402,7 +432,7 @@
       top: 12px;
       left: 12px;
       z-index: 3;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.84);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -478,8 +508,7 @@
       opacity: 0;
       visibility: hidden;
       transition: all 0.25s ease;
-    }
-    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    }.drawer-overlay.open { opacity: 1; visibility: visible; }
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -659,7 +688,8 @@
       color: #fff;
       padding: 10px 16px;
       border-radius: 10px;
-      font-weight: 700;font-size: 0.86rem;
+      font-weight: 700;
+      font-size: 0.86rem;
     }
 
     /* Toast */
@@ -692,6 +722,14 @@
       font-size: 0.88rem;
     }
     footer strong { color: var(--text); }
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-weight: 600;
+    }
 
     /* Responsive */
     @media (max-width: 900px) {
@@ -699,7 +737,7 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 74px;
         left: 0;
         right: 0;
         background: var(--surface);
@@ -736,9 +774,13 @@
 
   <!-- Top Bar -->
   <div class="topbar">
-    Pedidos directos por WhatsApp · Atención rápida en 
-    <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
+    WhatsApp:
+    <a href="https://wa.me/5491127608780?text=Hola%20Pedro%20Clean%20Market!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
       +54 9 11 2760-8780
+    </a>
+    · Instagram:
+    <a href="https://instagram.com/pedrocleanmarket" target="_blank" rel="noopener">
+      @pedrocleanmarket
     </a>
   </div>
 
@@ -746,8 +788,12 @@
   <header>
     <div class="nav-container">
       <a href="#inicio" class="brand">
-        <div class="brand-icon">PC</div>
-        <span>PedroCleanMarket</span>
+        <!-- 👇 SUBÍ TU LOGO EN img/logo.png (mientras no exista muestra "PC") -->
+        <div class="brand-logo-wrap">
+          <img src="img/logo.png" alt="Logo Pedro Clean Market" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="brand-fallback" style="display:none;">PC</span>
+        </div>
+        <span>Pedro Clean Market</span>
       </a>
 
       <ul class="nav-links" id="navLinks">
@@ -762,8 +808,8 @@
             <div class="mega-col">
               <h4>Cocina y Vajilla</h4>
               <a href="#catalogo" onclick="filterProducts('cocina')">Desengrasante 1L</a>
-              <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Super Concentrado 5L</a>
-              <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Super Concentrado 1L</a>
+              <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Concentrado 5L</a>
+              <a href="#catalogo" onclick="filterProducts('cocina')">Detergente Concentrado 1L</a>
             </div>
             <div class="mega-col">
               <h4>Ropa y Telas</h4>
@@ -780,7 +826,7 @@
                 <h5>¿Necesitás asesoramiento?</h5>
                 <p>Armá tu carrito y envianos tu pedido directo por WhatsApp para coordinar la entrega.</p>
               </div>
-              <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!%20Necesito%20asesoramiento%20con%20los%20productos." target="_blank" rel="noopener">
+              <a href="https://wa.me/5491127608780?text=Hola%20Pedro%20Clean%20Market!%20Necesito%20asesoramiento%20con%20los%20productos." target="_blank" rel="noopener">
                 Escribir ahora →
               </a>
             </div>
@@ -790,7 +836,10 @@
           <a href="#catalogo" class="nav-link" onclick="filterProducts('todos')">Catálogo</a>
         </li>
         <li class="nav-item">
-          <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!" target="_blank" rel="noopener" class="nav-link">WhatsApp</a>
+          <a href="https://instagram.com/pedrocleanmarket" target="_blank" rel="noopener" class="nav-link">Instagram</a>
+        </li>
+        <li class="nav-item">
+          <a href="https://wa.me/5491127608780?text=Hola%20Pedro%20Clean%20Market!" target="_blank" rel="noopener" class="nav-link">WhatsApp</a>
         </li>
       </ul>
 
@@ -819,12 +868,15 @@
     <div class="hero-card">
       <div>
         <span class="hero-badge">Calidad profesional para tu hogar y negocio</span>
-        <h1>Limpieza rendidora, precios directos en PedroCleanMarket</h1>
+        <h1>Limpieza rendidora, precios directos en Pedro Clean Market</h1>
         <p>Elegí tus productos favoritos, agregalos al carrito y finalizá tu pedido en un toque enviándonos el detalle por WhatsApp.</p>
         <div class="hero-actions">
           <a href="#catalogo" class="btn-white">Ver productos</a>
-          <a href="https://wa.me/5491127608780?text=Hola%20PedroCleanMarket!%20Quiero%20consultar%20por%20productos." target="_blank" rel="noopener" class="btn-wa">
-            💬 Consultar por WhatsApp
+          <a href="https://wa.me/5491127608780?text=Hola%20Pedro%20Clean%20Market!%20Quiero%20consultar%20por%20productos." target="_blank" rel="noopener" class="btn-wa">
+            💬 WhatsApp
+          </a>
+          <a href="https://instagram.com/pedrocleanmarket" target="_blank" rel="noopener" class="btn-ig">
+            📸 Instagram
           </a>
         </div>
       </div>
@@ -834,16 +886,16 @@
           <span>Presentaciones económicas</span>
         </div>
         <div class="stat-box">
-          <strong>Super</strong>
-          <span>Fórmulas concentradas</span>
+          <strong>Concentrado</strong>
+          <span>Máximo rendimiento</span>
         </div>
         <div class="stat-box">
           <strong>Directo</strong>
           <span>Pedido rápido por WhatsApp</span>
         </div>
         <div class="stat-box">
-          <strong>3 Aromas</strong>
-          <span>Lavanda, cítrico y floral</span>
+          <strong>Entrega</strong>
+          <span>Rápida y coordinada</span>
         </div>
       </div>
     </div>
@@ -870,10 +922,15 @@
 
   <!-- Footer -->
   <footer>
-    <p><strong>PedroCleanMarket</strong> · Productos de limpieza</p>
-    <p style="margin-top:6px;">
-      WhatsApp: <a href="https://wa.me/5491127608780" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">+54 9 11 2760-8780</a>
-    </p>
+    <p><strong>Pedro Clean Market</strong> · Productos de limpieza</p>
+    <div class="footer-links">
+      <a href="https://wa.me/5491127608780" target="_blank" rel="noopener" style="color:var(--primary);">
+        WhatsApp: +54 9 11 2760-8780
+      </a>
+      <a href="https://instagram.com/pedrocleanmarket" target="_blank" rel="noopener" style="color:var(--ig);">
+        Instagram: @pedrocleanmarket
+      </a>
+    </div>
   </footer>
 
   <!-- Cart Drawer -->
@@ -933,21 +990,21 @@
       },
       {
         id: "detergente-5l",
-        name: "Detergente Super Concentrado 5 Litros",
+        name: "Detergente Concentrado 5 Litros",
         category: "cocina",
         categoryLabel: "Cocina",
         price: 10000,
         image: "img/detergente-5l.jpg",
-        description: "Alto poder desengrasante y máxima espuma en formato económico de 5 litros. Rinde mucho más y cuida tus manos en cada lavado."
+        description: "Alto poder desengrasante y buena espuma en formato económico de 5 litros. Rinde mucho más y cuida tus manos en cada lavado."
       },
       {
         id: "detergente-1l",
-        name: "Detergente Super Concentrado 1 Litro",
+        name: "Detergente Concentrado 1 Litro",
         category: "cocina",
         categoryLabel: "Cocina",
         price: 2500,
         image: "img/detergente-1l.jpg",
-        description: "Limpieza profunda para toda tu vajilla con fórmula super concentrada. Corta la grasa rápidamente y deja un aroma fresco y agradable."
+        description: "Limpieza profunda para toda tu vajilla con fórmula concentrada. Corta la grasa rápidamente y deja un aroma fresco y agradable."
       },
       {
         id: "pisos-5l",
@@ -1161,7 +1218,7 @@
         return;
       }
       const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      let msg = "Hola *PedroCleanMarket*! 👋 Terminé mi carrito y quiero hacer este pedido:\n\n";
+      let msg = "Hola *Pedro Clean Market*! 👋 Terminé mi carrito y quiero hacer este pedido:\n\n";
       cart.forEach(item => {
         const variantTxt = item.variant ? ` (${item.variant})` : "";
         msg += `• ${item.qty}x ${item.name}${variantTxt} - ${formatARS(item.price * item.qty)}\n`;
@@ -1200,7 +1257,6 @@
       window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    // Mostrar Sticky Bar al hacer scroll o si hay productos en el carrito
     function handleStickyVisibility() {
       const bar = document.getElementById("stickyBar");
       if (window.scrollY > 180 || cart.length > 0) {
