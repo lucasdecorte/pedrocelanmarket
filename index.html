@@ -14,12 +14,11 @@
       --primary-light: #ccfbf1;
       --accent: #25d366;
       --accent-dark: #1da851;
-      --ig: #e1306c;
-      --bg: #e6f4f1;
+      --bg: #c6e8f2;
       --surface: #ffffff;
       --text: #0f172a;
       --text-muted: #475569;
-      --border: #cbd5e1;
+      --border: #9ecfd9;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
       --radius: 16px;
     }
@@ -28,7 +27,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #e6f4f1 0%, #dbeff5 50%, #e6f4f1 100%);
+      background: #c6e8f2;
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 84px;
@@ -237,20 +236,21 @@
       align-items: center;
       gap: 8px;
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: #334155;
     }
     .breadcrumbs a:hover { color: var(--primary); text-decoration: underline; }
     .breadcrumbs .current { color: var(--text); font-weight: 600; }
 
-    /* Hero */
+    /* Hero en el verde que mandaste */
     .hero {
       max-width: 1200px;
       margin: 20px auto 32px;
       padding: 0 20px;
     }
     .hero-card {
-      background: linear-gradient(120deg, #0f172a 0%, #0f766e 65%, #14b8a6 100%);
-      color: #fff;
+      background: #bdfe94;
+      color: #0f172a;
+      border: 1px solid #96e86b;
       border-radius: 24px;
       padding: 44px 36px;
       display: grid;
@@ -259,14 +259,16 @@
       align-items: center;
       overflow: hidden;
       position: relative;
+      box-shadow: var(--shadow);
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.16);
+      background: rgba(15, 23, 42, 0.1);
+      color: #14532d;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
     }
     .hero h1 {
@@ -274,10 +276,11 @@
       line-height: 1.15;
       margin-bottom: 14px;
       letter-spacing: -0.02em;
+      color: #0f172a;
     }
     .hero p {
       font-size: 1rem;
-      color: rgba(255,255,255,0.92);
+      color: #1e293b;
       max-width: 520px;
       margin-bottom: 24px;
     }
@@ -287,8 +290,8 @@
       gap: 12px;
     }
     .btn-white {
-      background: #fff;
-      color: var(--text);
+      background: #0f172a;
+      color: #fff;
       padding: 12px 22px;
       border-radius: 10px;
       font-weight: 700;
@@ -307,9 +310,8 @@
     }
     .btn-wa:hover { background: var(--accent-dark); }
     .btn-ig {
-      background: rgba(255,255,255,0.16);
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
       padding: 12px 20px;
       border-radius: 10px;
       font-weight: 700;
@@ -318,20 +320,19 @@
       align-items: center;
       gap: 8px;
     }
-    .btn-ig:hover { background: rgba(255,255,255,0.24); }
+    .btn-ig:hover { filter: brightness(0.95); }
 
-    /* Los 4 cuadraditos del inicio */
+    /* Los 4 cuadraditos en verde */
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
     .stat-box {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: #b1f585;
+      border: 1px solid #8bd95d;
       border-radius: 16px;
       padding: 18px;
-      backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -339,18 +340,18 @@
     .stat-box svg {
       width: 26px;
       height: 26px;
-      color: #fff;
+      color: #14532d;
       margin-bottom: 2px;
     }
     .stat-box strong {
       display: block;
       font-size: 1.05rem;
       line-height: 1.25;
-      color: #fff;
+      color: #0f172a;
     }
     .stat-box span {
       font-size: 0.82rem;
-      color: rgba(255,255,255,0.9);
+      color: #1e293b;
       line-height: 1.35;
     }
 
@@ -369,7 +370,7 @@
       margin-bottom: 24px;
     }
     .section-header h2 { font-size: 1.6rem; letter-spacing: -0.02em; }
-    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+    .section-header p { color: #334155; font-size: 0.95rem; }
 
     .filters {
       display: flex;
@@ -733,7 +734,7 @@
 
     /* Footer */
     footer {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border-top: 1px solid var(--border);
       padding: 36px 20px;
       text-align: center;
@@ -747,7 +748,14 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 18px;
-      font-weight: 600;
+      font-weight: 700;
+    }
+    /* Color degradado oficial de Instagram */
+    .footer-ig {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     @media (max-width: 900px) {
@@ -962,7 +970,7 @@
       <a href="https://wa.me/5491127608780" target="_blank" rel="noopener" style="color:var(--primary);">
         WhatsApp: +54 9 11 2760-8780
       </a>
-      <a href="https://instagram.com/pedrocleanmarket" target="_blank" rel="noopener" style="color:var(--ig);">
+      <a href="https://instagram.com/pedrocleanmarket" target="_blank" rel="noopener" class="footer-ig">
         Instagram: @pedrocleanmarket
       </a>
     </div>
